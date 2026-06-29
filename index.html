@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AbsolutAI — Digitalize Your Business with Intelligent AI Solutions</title>
+    <meta name="description"
+        content="AbsolutAI helps businesses digitalize and boost productivity with proven AI tools — lead qualification, data extraction, knowledge assistants, and more. Born from 25+ years of real-world experience.">
+    <meta name="keywords"
+        content="AI digitalization, business AI, lead qualification, data extraction, knowledge assistants, e-commerce automation, multilingual AI, enterprise AI">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <!-- GSAP + ScrollTrigger -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+</head>
+
+<body class="gallery-page">
+
+    <!-- ==============================
+         3D CANVAS (Full-screen background)
+         ============================== -->
+    <canvas id="gallery-canvas" class="gallery-canvas"></canvas>
+    <div class="fallback-gallery-scene" id="fallback-gallery-scene" aria-hidden="true">
+        <div class="scene-depth-grid"></div>
+        <div class="scene-light scene-light-a"></div>
+        <div class="scene-light scene-light-b"></div>
+        <div class="scene-tunnel">
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        <div class="scene-core">
+            <span class="scene-core-ring scene-core-ring-a"></span>
+            <span class="scene-core-ring scene-core-ring-b"></span>
+            <span class="scene-core-orb"></span>
+        </div>
+    </div>
+
+    <!-- ==============================
+         NAVIGATION (Fixed)
+         ============================== -->
+    <header class="navbar gallery-nav" id="navbar">
+        <div class="container nav-content">
+            <a href="index.html" class="logo">
+                <span class="logo-text">Absolut<span class="gradient-text">AI</span></span>
+            </a>
+            <nav class="nav-links" id="nav-links">
+                <a href="index.html" class="active">Home</a>
+                <a href="services.html">Services</a>
+                <a href="packages.html">Packages</a>
+                <a href="roi.html">ROI Calculator</a>
+                <a href="about.html">About Us</a>
+                <a href="contact.html">Contact</a>
+                <a href="tel:+61481370724" class="btn-nav btn-nav-outline"><i class="fas fa-phone"></i> Call Us</a>
+                <a href="contact.html" class="btn-nav btn-nav-filled"><i class="fas fa-calendar-alt"></i> Book a
+                    Meeting</a>
+                <button class="theme-toggle" id="theme-toggle" aria-label="Toggle light mode"><i class="fas fa-sun toggle-icon icon-sun"></i><i class="fas fa-moon toggle-icon icon-moon"></i></button>
+            </nav>
+            <div class="mobile-menu-btn" id="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Nav -->
+    <div class="mobile-nav" id="mobile-nav">
+        <a href="index.html" class="active">Home</a>
+        <a href="services.html">Services</a>
+        <a href="packages.html">Packages</a>
+        <a href="roi.html">ROI Calculator</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact</a>
+        <a href="tel:+61481370724" class="btn btn-secondary"><i class="fas fa-phone"></i> Call Us</a>
+        <a href="contact.html" class="btn btn-primary">Book a Meeting</a>
+        <button class="theme-toggle" aria-label="Toggle light mode"><i class="fas fa-sun toggle-icon icon-sun"></i><i class="fas fa-moon toggle-icon icon-moon"></i></button>
+    </div>
+
+    <!-- ==============================
+         HERO OVERLAY (on top of 3D scene)
+         ============================== -->
+    <div class="hero-3d-overlay" id="hero-overlay">
+        <div class="hero-3d-chip">
+            <span class="pulse-dot"></span>
+            Proven AI Solutions — Tested In Our Own Businesses
+        </div>
+        <h1 class="hero-3d-title">
+            Digitalize Your Business<br>
+            <span class="gradient-text">Boost Your Productivity</span>
+        </h1>
+        <p class="hero-3d-subtitle">
+            Scroll to explore our 6 AI solutions — each built and tested internally before being offered to help your
+            business grow.
+        </p>
+        <div class="hero-3d-stats">
+            <div class="hero-3d-stat">
+                <div class="stat-number">25+</div>
+                <div class="stat-label">Years Experience</div>
+            </div>
+            <div class="hero-3d-stat">
+                <div class="stat-number">6</div>
+                <div class="stat-label">AI Solutions</div>
+            </div>
+            <div class="hero-3d-stat">
+                <div class="stat-number">100%</div>
+                <div class="stat-label">Tested Internally</div>
+            </div>
+        </div>
+        <div class="scroll-prompt" id="scroll-prompt">
+            <span>Scroll to Explore</span>
+            <div class="scroll-arrow">
+                <i class="fas fa-chevron-down"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==============================
+         SCROLL SPACER (generates scroll distance)
+         ============================== -->
+    <div id="scroll-spacer" class="scroll-spacer"></div>
+
+    <!-- ==============================
+         ROOM OVERLAY PANELS (6 services)
+         ============================== -->
+
+    <!-- Room 1: Sales Automation -->
+    <div class="room-overlay" id="room-0" data-room="0">
+        <div class="room-overlay-inner">
+            <div class="room-label">
+                <span class="room-label-number">01</span>
+                <span class="room-label-line"></span>
+                <span class="room-label-text">Service</span>
+            </div>
+            <div class="room-icon-wrapper" style="--room-color: #00e5ff;">
+                <i class="fas fa-filter"></i>
+            </div>
+            <h2 class="room-title">Sales Automation &<br>Lead Qualification</h2>
+            <p class="room-description">AI robots that converse with incoming leads via email, WhatsApp, and website —
+                collecting requirements and qualifying prospects before passing them to your sales team.</p>
+            <ul class="room-features">
+                <li><i class="fas fa-check-circle"></i> Multi-channel lead engagement</li>
+                <li><i class="fas fa-check-circle"></i> Intelligent lead scoring</li>
+                <li><i class="fas fa-check-circle"></i> CRM integration & logging</li>
+                <li><i class="fas fa-check-circle"></i> 24/7 lead response</li>
+            </ul>
+            <a href="services.html" class="room-cta">
+                Learn More <i class="fas fa-arrow-right"></i>
+            </a>
+        </div>
+    </div>
+
+    <!-- Room 2: Data Extraction -->
+    <div class="room-overlay" id="room-1" data-room="1">
+        <div class="room-overlay-inner">
+            <div class="room-label">
+                <span class="room-label-number">02</span>
+                <span class="room-label-line"></span>
+                <span class="room-label-text">Service</span>
+            </div>
+            <div class="room-icon-wrapper" style="--room-color: #8b5cf6;">
+                <i class="fas fa-file-invoice"></i>
+            </div>
+            <h2 class="room-title">Intelligent<br>Data Extraction</h2>
+            <p class="room-description">AI that reads PDFs, invoices, order notes, and tech specs received by email —
+                automatically entering data into your ERP, eliminating manual data entry.</p>
+            <ul class="room-features">
+                <li><i class="fas fa-check-circle"></i> PDF & invoice reading</li>
+                <li><i class="fas fa-check-circle"></i> ERP integration (SAP, Primavera)</li>
+                <li><i class="fas fa-check-circle"></i> Email attachment processing</li>
+                <li><i class="fas fa-check-circle"></i> Validation & error detection</li>
+            </ul>
+            <a href="services.html" class="room-cta">
+                Learn More <i class="fas fa-arrow-right"></i>
+            </a>
+        </div>
+    </div>
+
+    <!-- Room 3: Knowledge Assistants -->
+    <div class="room-overlay" id="room-2" data-room="2">
+        <div class="room-overlay-inner">
+            <div class="room-label">
+                <span class="room-label-number">03</span>
+                <span class="room-label-line"></span>
+                <span class="room-label-text">Service</span>
+            </div>
+            <div class="room-icon-wrapper" style="--room-color: #22d3ee;">
+                <i class="fas fa-brain"></i>
+            </div>
+            <h2 class="room-title">Internal Knowledge<br>Assistants</h2>
+            <p class="room-description">A private "ChatGPT" for your company — trained on your manuals, catalogues,
+                policies, and history. Any employee can get instant, accurate answers.</p>
+            <ul class="room-features">
+                <li><i class="fas fa-check-circle"></i> Trained on your documents</li>
+                <li><i class="fas fa-check-circle"></i> Natural language Q&A</li>
+                <li><i class="fas fa-check-circle"></i> Private & secure</li>
+                <li><i class="fas fa-check-circle"></i> Reduced onboarding time</li>
+            </ul>
+            <a href="services.html" class="room-cta">
+                Learn More <i class="fas fa-arrow-right"></i>
+            </a>
+        </div>
+    </div>
+
+    <!-- Room 4: Customer Support -->
+    <div class="room-overlay" id="room-3" data-room="3">
+        <div class="room-overlay-inner">
+            <div class="room-label">
+                <span class="room-label-number">04</span>
+                <span class="room-label-line"></span>
+                <span class="room-label-text">Service</span>
+            </div>
+            <div class="room-icon-wrapper" style="--room-color: #3d7aed;">
+                <i class="fas fa-headset"></i>
+            </div>
+            <h2 class="room-title">B2B/B2C<br>Customer Support</h2>
+            <p class="room-description">AI chatbots integrated with logistics systems that instantly answer repetitive
+                questions — freeing your support team for complex issues.</p>
+            <ul class="room-features">
+                <li><i class="fas fa-check-circle"></i> Order tracking integration</li>
+                <li><i class="fas fa-check-circle"></i> Multi-channel support</li>
+                <li><i class="fas fa-check-circle"></i> Smart escalation to humans</li>
+                <li><i class="fas fa-check-circle"></i> 24/7 instant responses</li>
+            </ul>
+            <a href="services.html" class="room-cta">
+                Learn More <i class="fas fa-arrow-right"></i>
+            </a>
+        </div>
+    </div>
+
+    <!-- Room 5: E-commerce SEO -->
+    <div class="room-overlay" id="room-4" data-room="4">
+        <div class="room-overlay-inner">
+            <div class="room-label">
+                <span class="room-label-number">05</span>
+                <span class="room-label-line"></span>
+                <span class="room-label-text">Service</span>
+            </div>
+            <div class="room-icon-wrapper" style="--room-color: #d946ef;">
+                <i class="fas fa-shopping-cart"></i>
+            </div>
+            <h2 class="room-title">Auto Catalogue &<br>SEO for E-commerce</h2>
+            <p class="room-description">Upload product specs and AI instantly generates persuasive commercial
+                descriptions, SEO-optimized for Google, formatted for your store, in multiple languages.</p>
+            <ul class="room-features">
+                <li><i class="fas fa-check-circle"></i> Specs-to-description generation</li>
+                <li><i class="fas fa-check-circle"></i> SEO keyword optimization</li>
+                <li><i class="fas fa-check-circle"></i> Multi-language output</li>
+                <li><i class="fas fa-check-circle"></i> Bulk processing (100s of SKUs)</li>
+            </ul>
+            <a href="services.html" class="room-cta">
+                Learn More <i class="fas fa-arrow-right"></i>
+            </a>
+        </div>
+    </div>
+
+    <!-- Room 6: Multilingual -->
+    <div class="room-overlay" id="room-5" data-room="5">
+        <div class="room-overlay-inner">
+            <div class="room-label">
+                <span class="room-label-number">06</span>
+                <span class="room-label-line"></span>
+                <span class="room-label-text">Service</span>
+            </div>
+            <div class="room-icon-wrapper" style="--room-color: #8b5cf6;">
+                <i class="fas fa-language"></i>
+            </div>
+            <h2 class="room-title">Multilingual B2B<br>Communication</h2>
+            <p class="room-description">AI systems that translate emails with technical context — not literal translation
+                — drafting professional responses in your client's native language.</p>
+            <ul class="room-features">
+                <li><i class="fas fa-check-circle"></i> Context-aware translation</li>
+                <li><i class="fas fa-check-circle"></i> Professional tone adaptation</li>
+                <li><i class="fas fa-check-circle"></i> Industry terminology</li>
+                <li><i class="fas fa-check-circle"></i> Automated response drafting</li>
+            </ul>
+            <a href="services.html" class="room-cta">
+                Learn More <i class="fas fa-arrow-right"></i>
+            </a>
+        </div>
+    </div>
+
+    <!-- ==============================
+         SCROLL PROGRESS INDICATOR
+         ============================== -->
+    <div class="scroll-progress-track" id="scroll-progress">
+        <div class="scroll-progress-fill" id="scroll-progress-fill"></div>
+        <div class="scroll-room-indicator">
+            <span id="room-number">01</span>
+            <span class="room-divider">/</span>
+            <span id="room-total">06</span>
+        </div>
+    </div>
+
+    <!-- ==============================
+         SOUND TOGGLE
+         ============================== -->
+    <button class="sound-toggle" id="sound-toggle" aria-label="Toggle ambient sound">
+        <i class="fas fa-volume-mute" id="sound-icon"></i>
+    </button>
+
+    <!-- ==============================
+         CTA SECTION (after gallery)
+         ============================== -->
+    <section class="gallery-cta-section" id="gallery-cta">
+        <div class="container">
+            <div class="gallery-cta-container">
+                <div class="gallery-cta-glow"></div>
+                <h2>Ready to <span class="gradient-text">Digitalize</span> Your Business?</h2>
+                <p>Stop wasting time on repetitive tasks. Let us show you exactly which processes AI can automate —
+                    using solutions we've already tested ourselves.</p>
+                <div class="gallery-cta-buttons">
+                    <a href="contact.html" class="btn btn-primary">Book Free Consultation <i
+                            class="fas fa-arrow-right"></i></a>
+                    <a href="services.html" class="btn btn-secondary">Explore Our Services</a>
+                </div>
+                <div class="gallery-cta-stats">
+                    <div class="gallery-cta-stat">
+                        <strong>25+</strong>
+                        <span>Years Experience</span>
+                    </div>
+                    <div class="gallery-cta-stat">
+                        <strong>100%</strong>
+                        <span>Tested Internally</span>
+                    </div>
+                    <div class="gallery-cta-stat">
+                        <strong>3</strong>
+                        <span>Group Companies</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==============================
+         FOOTER
+         ============================== -->
+    <footer class="footer gallery-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-column">
+                    <h5>Legal</h5>
+                    <a href="faq.html">FAQs</a>
+                    <a href="privacy.html">Privacy Policy</a>
+                    <a href="terms.html">Terms & Conditions</a>
+                </div>
+                <div class="footer-column">
+                    <h5>Contact Details</h5>
+                    <div class="footer-contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>R. da Zona Industrial de Alto Pega 105 Loja F,<br>4480-761 Vila do Conde,
+                            Portugal</span>
+                    </div>
+                    <div class="footer-contact-item">
+                        <i class="fas fa-phone"></i>
+                        <a href="tel:+61481370724">+61 481 370 724</a>
+                    </div>
+                    <div class="footer-contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <a href="mailto:absolutai.ai@gmail.com">absolutai.ai@gmail.com</a>
+                    </div>
+                    <div class="footer-hours">
+                        <strong>Contact Hours:</strong>
+                        <p>Our AI agent operates 24/7</p>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h5>Follow Us</h5>
+                    <div class="footer-socials">
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 AbsolutAI. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==============================
+         FALLBACK (no WebGL)
+         ============================== -->
+    <div class="webgl-fallback" id="webgl-fallback" style="display: none;">
+        <div class="fallback-content">
+            <h2>Experience our <span class="gradient-text">AI Services</span></h2>
+            <p>Your browser doesn't support the 3D gallery experience. Visit our services page instead.</p>
+            <a href="services.html" class="btn btn-primary">View Services <i class="fas fa-arrow-right"></i></a>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+    <script src="dom-gallery.js"></script>
+    <script type="module">
+        import { Gallery } from './gallery.js';
+        import { ScrollEngine } from './scroll-engine.js';
+        import { AudioEngine } from './audio-engine.js';
+
+        // Check WebGL support via a separate test canvas
+        const testCanvas = document.createElement('canvas');
+        const gl = testCanvas.getContext('webgl') || testCanvas.getContext('webgl2') || testCanvas.getContext('experimental-webgl');
+        const canvas = document.getElementById('gallery-canvas');
+
+        if (!gl) {
+            // Show fallback
+            document.getElementById('gallery-canvas').style.display = 'none';
+        } else {
+            // Initialize 3D Gallery
+            const gallery = new Gallery(canvas);
+            document.body.classList.add('webgl-ready');
+
+            // Collect overlay panels
+            const overlayPanels = Array.from(document.querySelectorAll('.room-overlay'));
+            const heroOverlay = document.getElementById('hero-overlay');
+            const ctaSection = document.getElementById('gallery-cta');
+
+            // Initialize Scroll Engine
+            const scrollEngine = new ScrollEngine(gallery, overlayPanels, heroOverlay, ctaSection);
+
+            // Initialize Audio Engine
+            const audioEngine = new AudioEngine();
+
+            // Sound toggle button
+            const soundToggle = document.getElementById('sound-toggle');
+            const soundIcon = document.getElementById('sound-icon');
+
+            soundToggle.addEventListener('click', () => {
+                const isOn = audioEngine.toggle();
+                soundIcon.className = isOn ? 'fas fa-volume-up' : 'fas fa-volume-mute';
+                soundToggle.classList.toggle('active', isOn);
+            });
+        }
+    </script>
+
+</body>
+
+</html>
