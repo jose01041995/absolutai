@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Digitalization Services — AbsolutAI</title>
+    <meta name="description" content="Explore AbsolutAI's AI digitalization services — sales automation, data extraction, knowledge assistants, customer support, e-commerce catalogues, and multilingual communication.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="bg-grid"></div>
+    <div class="bg-orb bg-orb-1"></div>
+    <div class="bg-orb bg-orb-2"></div>
+    <div class="bg-orb bg-orb-3"></div>
+
+    <!-- Navigation -->
+    <header class="navbar" id="navbar">
+        <div class="container nav-content">
+            <a href="index.html" class="logo">
+                <span class="logo-text">Absolut<span class="gradient-text">AI</span></span>
+            </a>
+            <nav class="nav-links" id="nav-links">
+                <a href="index.html">Home</a>
+                <a href="services.html" class="active">Services</a>
+                <a href="packages.html">Packages</a>
+                <a href="roi.html">ROI Calculator</a>
+                <a href="about.html">About Us</a>
+                <a href="contact.html">Contact</a>
+                <a href="tel:+61481370724" class="btn-nav btn-nav-outline"><i class="fas fa-phone"></i> Call Us</a>
+                <a href="contact.html" class="btn-nav btn-nav-filled"><i class="fas fa-calendar-alt"></i> Book a Meeting</a>
+                <button class="theme-toggle" id="theme-toggle" aria-label="Toggle light mode"><i class="fas fa-sun toggle-icon icon-sun"></i><i class="fas fa-moon toggle-icon icon-moon"></i></button>
+            </nav>
+            <div class="mobile-menu-btn" id="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <div class="mobile-nav" id="mobile-nav">
+        <a href="index.html">Home</a>
+        <a href="services.html" class="active">Services</a>
+        <a href="packages.html">Packages</a>
+        <a href="roi.html">ROI Calculator</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact</a>
+        <a href="tel:+61481370724" class="btn btn-secondary"><i class="fas fa-phone"></i> Call Us</a>
+        <a href="contact.html" class="btn btn-primary">Book a Meeting</a>
+        <button class="theme-toggle" aria-label="Toggle light mode"><i class="fas fa-sun toggle-icon icon-sun"></i><i class="fas fa-moon toggle-icon icon-moon"></i></button>
+    </div>
+
+    <!-- ==============================
+         PAGE HERO
+         ============================== -->
+    <section class="page-hero">
+        <div class="container">
+            <div class="page-hero-badge reveal">AI Digitalization Solutions</div>
+            <h1 class="page-hero-title reveal delay-1">Our AI Digitalization <span class="gradient-text">Services</span></h1>
+            <p class="page-hero-subtitle reveal delay-2">Proven solutions we built and tested internally — now ready to help your business eliminate bottlenecks, automate repetitive tasks, and boost productivity.</p>
+            <a href="contact.html" class="btn btn-primary reveal delay-3">Get Custom Quote <i class="fas fa-arrow-right"></i></a>
+        </div>
+    </section>
+
+    <!-- ==============================
+         DETAILED SERVICES
+         ============================== -->
+    <section class="services-detail section">
+        <div class="container">
+            <div class="services-detail-grid">
+
+                <!-- Service 1: Sales Automation & Lead Qualification -->
+                <div class="service-detail-card reveal" id="service-sales">
+                    <div class="service-detail-header">
+                        <div class="service-detail-icon">
+                            <i class="fas fa-filter"></i>
+                        </div>
+                        <div>
+                            <h3>Sales Automation & Lead Qualification</h3>
+                            <p class="service-detail-tagline">AI robots that converse with incoming leads via email, WhatsApp, and website — collecting requirements and qualifying prospects before passing them to your sales team.</p>
+                        </div>
+                    </div>
+                    <div class="service-detail-body">
+                        <div class="service-detail-column">
+                            <h4>Key Features:</h4>
+                            <ul class="feature-list">
+                                <li><i class="fas fa-check-circle"></i> Multi-channel lead engagement (email, WhatsApp, web)</li>
+                                <li><i class="fas fa-check-circle"></i> Automated requirement gathering</li>
+                                <li><i class="fas fa-check-circle"></i> Intelligent lead scoring & qualification</li>
+                                <li><i class="fas fa-check-circle"></i> Smart handoff to sales team</li>
+                                <li><i class="fas fa-check-circle"></i> CRM integration & logging</li>
+                            </ul>
+                        </div>
+                        <div class="service-detail-column">
+                            <h4>Benefits:</h4>
+                            <ul class="feature-list benefits">
+                                <li><i class="fas fa-check-circle"></i> Only qualified leads reach your team</li>
+                                <li><i class="fas fa-check-circle"></i> 24/7 lead response — no leads lost</li>
+                                <li><i class="fas fa-check-circle"></i> Dramatically reduced sales admin time</li>
+                                <li><i class="fas fa-check-circle"></i> Consistent data collection from every lead</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="service-detail-footer">
+                        <strong>Ideal For:</strong> <em>B2B companies, manufacturers, and service businesses with high lead volume</em>
+                    </div>
+                </div>
+
+                <!-- Service 2: Intelligent Data Extraction -->
+                <div class="service-detail-card reveal" id="service-extraction">
+                    <div class="service-detail-header">
+                        <div class="service-detail-icon">
+                            <i class="fas fa-file-invoice"></i>
+                        </div>
+                        <div>
+                            <h3>Intelligent Data Extraction</h3>
+                            <p class="service-detail-tagline">AI that reads PDFs, invoices, order notes, and tech specs — automatically entering data into your ERP, eliminating manual data entry.</p>
+                        </div>
+                    </div>
+                    <div class="service-detail-body">
+                        <div class="service-detail-column">
+                            <h4>Key Features:</h4>
+                            <ul class="feature-list">
+                                <li><i class="fas fa-check-circle"></i> PDF, invoice & order note reading</li>
+                                <li><i class="fas fa-check-circle"></i> Technical specification extraction</li>
+                                <li><i class="fas fa-check-circle"></i> ERP integration (Primavera, SAP, PHC)</li>
+                                <li><i class="fas fa-check-circle"></i> Email attachment processing</li>
+                                <li><i class="fas fa-check-circle"></i> Validation & error detection</li>
+                            </ul>
+                        </div>
+                        <div class="service-detail-column">
+                            <h4>Benefits:</h4>
+                            <ul class="feature-list benefits">
+                                <li><i class="fas fa-check-circle"></i> Eliminates hours of manual data entry</li>
+                                <li><i class="fas fa-check-circle"></i> Reduces human errors dramatically</li>
+                                <li><i class="fas fa-check-circle"></i> Faster order processing</li>
+                                <li><i class="fas fa-check-circle"></i> Frees back-office staff for valuable work</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="service-detail-footer">
+                        <strong>Ideal For:</strong> <em>Companies processing high volumes of documents, invoices, or purchase orders</em>
+                    </div>
+                </div>
+
+                <!-- Service 3: Internal Knowledge Assistants -->
+                <div class="service-detail-card reveal" id="service-knowledge">
+                    <div class="service-detail-header">
+                        <div class="service-detail-icon">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <div>
+                            <h3>Internal Knowledge Assistants</h3>
+                            <p class="service-detail-tagline">A private "ChatGPT" for your company — trained on your manuals, catalogues, policies, and history.</p>
+                        </div>
+                    </div>
+                    <div class="service-detail-body">
+                        <div class="service-detail-column">
+                            <h4>Key Features:</h4>
+                            <ul class="feature-list">
+                                <li><i class="fas fa-check-circle"></i> Trained on your internal documents</li>
+                                <li><i class="fas fa-check-circle"></i> Natural language Q&A interface</li>
+                                <li><i class="fas fa-check-circle"></i> Private & secure — your data stays yours</li>
+                                <li><i class="fas fa-check-circle"></i> Continuously updated knowledge base</li>
+                                <li><i class="fas fa-check-circle"></i> Multi-department support</li>
+                            </ul>
+                        </div>
+                        <div class="service-detail-column">
+                            <h4>Benefits:</h4>
+                            <ul class="feature-list benefits">
+                                <li><i class="fas fa-check-circle"></i> Instant answers for any employee</li>
+                                <li><i class="fas fa-check-circle"></i> Drastically reduced onboarding time</li>
+                                <li><i class="fas fa-check-circle"></i> No more interrupting colleagues for info</li>
+                                <li><i class="fas fa-check-circle"></i> Preserves institutional knowledge</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="service-detail-footer">
+                        <strong>Ideal For:</strong> <em>Companies with extensive documentation, high staff turnover, or complex product lines</em>
+                    </div>
+                </div>
+
+                <!-- Service 4: B2B/B2C Customer Support -->
+                <div class="service-detail-card reveal" id="service-support">
+                    <div class="service-detail-header">
+                        <div class="service-detail-icon">
+                            <i class="fas fa-headset"></i>
+                        </div>
+                        <div>
+                            <h3>B2B/B2C Customer Support</h3>
+                            <p class="service-detail-tagline">AI chatbots integrated with logistics systems that instantly answer repetitive customer questions.</p>
+                        </div>
+                    </div>
+                    <div class="service-detail-body">
+                        <div class="service-detail-column">
+                            <h4>Key Features:</h4>
+                            <ul class="feature-list">
+                                <li><i class="fas fa-check-circle"></i> Order tracking integration</li>
+                                <li><i class="fas fa-check-circle"></i> Delivery time & reference lookups</li>
+                                <li><i class="fas fa-check-circle"></i> Multi-channel support (web, WhatsApp)</li>
+                                <li><i class="fas fa-check-circle"></i> Smart escalation to human agents</li>
+                            </ul>
+                        </div>
+                        <div class="service-detail-column">
+                            <h4>Benefits:</h4>
+                            <ul class="feature-list benefits">
+                                <li><i class="fas fa-check-circle"></i> Instant responses 24/7</li>
+                                <li><i class="fas fa-check-circle"></i> Frees support team for complex issues</li>
+                                <li><i class="fas fa-check-circle"></i> Improved customer satisfaction</li>
+                                <li><i class="fas fa-check-circle"></i> Reduced support costs</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="service-detail-footer">
+                        <strong>Ideal For:</strong> <em>E-commerce, wholesale distributors, and service companies</em>
+                    </div>
+                </div>
+
+                <!-- Service 5: Auto Catalogue & SEO for E-commerce -->
+                <div class="service-detail-card reveal" id="service-catalogue">
+                    <div class="service-detail-header">
+                        <div class="service-detail-icon">
+                            <i class="fas fa-shopping-cart"></i>
+                        </div>
+                        <div>
+                            <h3>Auto Catalogue & SEO for E-commerce</h3>
+                            <p class="service-detail-tagline">Upload product specs and AI generates persuasive, SEO-optimized descriptions ready to publish in multiple languages.</p>
+                        </div>
+                    </div>
+                    <div class="service-detail-body">
+                        <div class="service-detail-column">
+                            <h4>Key Features:</h4>
+                            <ul class="feature-list">
+                                <li><i class="fas fa-check-circle"></i> Specs-to-description generation</li>
+                                <li><i class="fas fa-check-circle"></i> SEO keyword optimization</li>
+                                <li><i class="fas fa-check-circle"></i> Multi-language output</li>
+                                <li><i class="fas fa-check-circle"></i> Formatted for your online store</li>
+                                <li><i class="fas fa-check-circle"></i> Bulk processing (hundreds of SKUs)</li>
+                            </ul>
+                        </div>
+                        <div class="service-detail-column">
+                            <h4>Benefits:</h4>
+                            <ul class="feature-list benefits">
+                                <li><i class="fas fa-check-circle"></i> Saves days of copywriting per catalogue</li>
+                                <li><i class="fas fa-check-circle"></i> Higher Google ranking with SEO</li>
+                                <li><i class="fas fa-check-circle"></i> Consistent brand voice across products</li>
+                                <li><i class="fas fa-check-circle"></i> Instant multi-language expansion</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="service-detail-footer">
+                        <strong>Ideal For:</strong> <em>E-commerce businesses with large product catalogues</em>
+                    </div>
+                </div>
+
+                <!-- Service 6: Multilingual B2B Communication -->
+                <div class="service-detail-card reveal" id="service-multilingual">
+                    <div class="service-detail-header">
+                        <div class="service-detail-icon">
+                            <i class="fas fa-language"></i>
+                        </div>
+                        <div>
+                            <h3>Multilingual B2B Communication</h3>
+                            <p class="service-detail-tagline">AI systems that translate emails with technical context — drafting professional responses in your client's native language.</p>
+                        </div>
+                    </div>
+                    <div class="service-detail-body">
+                        <div class="service-detail-column">
+                            <h4>Key Features:</h4>
+                            <ul class="feature-list">
+                                <li><i class="fas fa-check-circle"></i> Context-aware technical translation</li>
+                                <li><i class="fas fa-check-circle"></i> Professional tone adaptation</li>
+                                <li><i class="fas fa-check-circle"></i> Industry-specific terminology</li>
+                                <li><i class="fas fa-check-circle"></i> Automated response drafting</li>
+                            </ul>
+                        </div>
+                        <div class="service-detail-column">
+                            <h4>Benefits:</h4>
+                            <ul class="feature-list benefits">
+                                <li><i class="fas fa-check-circle"></i> Seamless international communication</li>
+                                <li><i class="fas fa-check-circle"></i> No lost meaning in translation</li>
+                                <li><i class="fas fa-check-circle"></i> Faster supplier/client response times</li>
+                                <li><i class="fas fa-check-circle"></i> Professional presence in every language</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="service-detail-footer">
+                        <strong>Ideal For:</strong> <em>Exporting companies and businesses with international suppliers or clients</em>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==============================
+         TECHNOLOGY STACK
+         ============================== -->
+    <section class="tech-section section">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-label reveal">CUTTING EDGE AI</div>
+                <h2 class="section-title reveal delay-1">Best-in-Class AI <span class="gradient-text">Technology</span></h2>
+                <p class="section-subtitle reveal delay-2">We use state-of-the-art AI technology to build intelligent automation solutions tailored to your specific business processes and needs.</p>
+            </div>
+
+            <div class="tech-grid reveal delay-3">
+                <div class="tech-item"><span>OpenAI</span></div>
+                <div class="tech-item"><span>VAPI</span></div>
+                <div class="tech-item"><span>Make.com</span></div>
+                <div class="tech-item"><span>Anthropic</span></div>
+                <div class="tech-item"><span>Voiceflow</span></div>
+                <div class="tech-item"><span>Zapier</span></div>
+                <div class="tech-item"><span>Retell AI</span></div>
+                <div class="tech-item"><span>LlamaIndex</span></div>
+                <div class="tech-item"><span>Pinecone</span></div>
+                <div class="tech-item"><span>Twilio</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section section">
+        <div class="container">
+            <div class="cta-container reveal">
+                <h2>Ready to <span class="gradient-text">Transform</span> Your Business?</h2>
+                <p>Stop wasting time on repetitive tasks. Let us show you which processes AI can automate — using solutions we've already proven internally.</p>
+                <div class="cta-buttons">
+                    <a href="contact.html" class="btn btn-secondary-light">Book Free Consultation</a>
+                    <a href="packages.html" class="btn btn-primary">View Packages</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-column">
+                    <h5>Legal</h5>
+                    <a href="faq.html">FAQs</a>
+                    <a href="privacy.html">Privacy Policy</a>
+                    <a href="terms.html">Terms & Conditions</a>
+                </div>
+                <div class="footer-column">
+                    <h5>Contact Details</h5>
+                    <div class="footer-contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>R. da Zona Industrial de Alto Pega 105 Loja F,<br>4480-761 Vila do Conde, Portugal</span>
+                    </div>
+                    <div class="footer-contact-item">
+                        <i class="fas fa-phone"></i>
+                        <a href="tel:+61481370724">+61 481 370 724</a>
+                    </div>
+                    <div class="footer-contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <a href="mailto:absolutai.ai@gmail.com">absolutai.ai@gmail.com</a>
+                    </div>
+                    <div class="footer-hours">
+                        <strong>Contact Hours:</strong>
+                        <p>Our AI agent operates 24/7</p>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h5>Follow Us</h5>
+                    <div class="footer-socials">
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 AbsolutAI. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

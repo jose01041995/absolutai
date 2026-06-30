@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ROI Calculator — AbsolutAI</title>
+    <meta name="description" content="Estimate your return on investment with AbsolutAI's AI automation solutions. See how much time and money you could save.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="bg-grid"></div>
+    <div class="bg-orb bg-orb-1"></div>
+    <div class="bg-orb bg-orb-2"></div>
+    <div class="bg-orb bg-orb-3"></div>
+
+    <!-- Navigation -->
+    <header class="navbar" id="navbar">
+        <div class="container nav-content">
+            <a href="index.html" class="logo">
+                <span class="logo-text">Absolut<span class="gradient-text">AI</span></span>
+            </a>
+            <nav class="nav-links" id="nav-links">
+                <a href="index.html">Home</a>
+                <a href="services.html">Services</a>
+                <a href="packages.html">Packages</a>
+                <a href="roi.html" class="active">ROI Calculator</a>
+                <a href="about.html">About Us</a>
+                <a href="contact.html">Contact</a>
+                <a href="tel:+61481370724" class="btn-nav btn-nav-outline"><i class="fas fa-phone"></i> Call Us</a>
+                <a href="contact.html" class="btn-nav btn-nav-filled"><i class="fas fa-calendar-alt"></i> Book a Meeting</a>
+                <button class="theme-toggle" id="theme-toggle" aria-label="Toggle light mode"><i class="fas fa-sun toggle-icon icon-sun"></i><i class="fas fa-moon toggle-icon icon-moon"></i></button>
+            </nav>
+            <div class="mobile-menu-btn" id="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <div class="mobile-nav" id="mobile-nav">
+        <a href="index.html">Home</a>
+        <a href="services.html">Services</a>
+        <a href="packages.html">Packages</a>
+        <a href="roi.html" class="active">ROI Calculator</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact</a>
+        <a href="tel:+61481370724" class="btn btn-secondary"><i class="fas fa-phone"></i> Call Us</a>
+        <a href="contact.html" class="btn btn-primary">Book a Meeting</a>
+        <button class="theme-toggle" aria-label="Toggle light mode"><i class="fas fa-sun toggle-icon icon-sun"></i><i class="fas fa-moon toggle-icon icon-moon"></i></button>
+    </div>
+
+    <!-- Page Hero -->
+    <section class="page-hero">
+        <div class="container">
+            <div class="page-hero-badge reveal">ROI Calculator</div>
+            <h1 class="page-hero-title reveal delay-1">Estimate Your ROI on <span class="gradient-text">AI Investment</span></h1>
+            <p class="page-hero-subtitle reveal delay-2">Discover how our AI services help recover missed leads, boost engagement, and cut admin costs — all while scaling your business.</p>
+        </div>
+    </section>
+
+    <!-- ==============================
+         ROI CALCULATOR
+         ============================== -->
+    <section class="roi-section section">
+        <div class="container">
+            <div class="roi-calculator-wrapper reveal">
+                <div class="roi-form-panel">
+                    <h3>Your Business Details</h3>
+                    <p class="roi-form-note">Enter your current metrics to see estimated savings</p>
+
+                    <div class="roi-form-group">
+                        <label for="roi-leads">Monthly Leads / Inquiries</label>
+                        <input type="number" id="roi-leads" class="roi-input" value="200" min="0" step="10">
+                        <span class="roi-input-hint">How many leads or inquiries do you receive monthly?</span>
+                    </div>
+
+                    <div class="roi-form-group">
+                        <label for="roi-conversion">Current Lead Conversion Rate (%)</label>
+                        <input type="number" id="roi-conversion" class="roi-input" value="5" min="0" max="100" step="1">
+                        <span class="roi-input-hint">What percentage of leads convert to customers?</span>
+                    </div>
+
+                    <div class="roi-form-group">
+                        <label for="roi-deal-value">Average Deal Value (€)</label>
+                        <input type="number" id="roi-deal-value" class="roi-input" value="2000" min="0" step="100">
+                        <span class="roi-input-hint">Average revenue per converted deal</span>
+                    </div>
+
+                    <div class="roi-form-group">
+                        <label for="roi-missed-calls">Missed Calls Per Week</label>
+                        <input type="number" id="roi-missed-calls" class="roi-input" value="15" min="0" step="1">
+                        <span class="roi-input-hint">How many calls go unanswered weekly?</span>
+                    </div>
+
+                    <div class="roi-form-group">
+                        <label for="roi-admin-hours">Hours Spent on Admin Tasks / Week</label>
+                        <input type="number" id="roi-admin-hours" class="roi-input" value="20" min="0" step="1">
+                        <span class="roi-input-hint">Time spent on repetitive emails, scheduling, follow-ups</span>
+                    </div>
+
+                    <div class="roi-form-group">
+                        <label for="roi-hourly-rate">Average Hourly Rate (€)</label>
+                        <input type="number" id="roi-hourly-rate" class="roi-input" value="50" min="0" step="5">
+                        <span class="roi-input-hint">Cost per hour for admin work</span>
+                    </div>
+
+                    <button class="btn btn-primary roi-calculate-btn" id="roi-calculate">
+                        Calculate My ROI <i class="fas fa-calculator"></i>
+                    </button>
+                </div>
+
+                <div class="roi-results-panel" id="roi-results">
+                    <h3>Your Estimated Savings</h3>
+                    <p class="roi-results-note">Based on your inputs, here's how AI automation could impact your business:</p>
+
+                    <div class="roi-result-card highlight">
+                        <div class="roi-result-icon"><i class="fas fa-dollar-sign"></i></div>
+                        <div class="roi-result-info">
+                            <div class="roi-result-label">Additional Monthly Revenue</div>
+                            <div class="roi-result-value" id="roi-revenue">€4,000</div>
+                        </div>
+                    </div>
+
+                    <div class="roi-result-card">
+                        <div class="roi-result-icon"><i class="fas fa-phone-slash"></i></div>
+                        <div class="roi-result-info">
+                            <div class="roi-result-label">Revenue Recovered from Missed Calls</div>
+                            <div class="roi-result-value" id="roi-missed-revenue">€3,000/mo</div>
+                        </div>
+                    </div>
+
+                    <div class="roi-result-card">
+                        <div class="roi-result-icon"><i class="fas fa-clock"></i></div>
+                        <div class="roi-result-info">
+                            <div class="roi-result-label">Admin Hours Saved Monthly</div>
+                            <div class="roi-result-value" id="roi-hours-saved">60 hrs</div>
+                        </div>
+                    </div>
+
+                    <div class="roi-result-card">
+                        <div class="roi-result-icon"><i class="fas fa-piggy-bank"></i></div>
+                        <div class="roi-result-info">
+                            <div class="roi-result-label">Monthly Cost Savings (Admin)</div>
+                            <div class="roi-result-value" id="roi-cost-savings">€3,000</div>
+                        </div>
+                    </div>
+
+                    <div class="roi-result-card total">
+                        <div class="roi-result-icon"><i class="fas fa-chart-line"></i></div>
+                        <div class="roi-result-info">
+                            <div class="roi-result-label">Total Estimated Monthly Impact</div>
+                            <div class="roi-result-value" id="roi-total">€10,000</div>
+                        </div>
+                    </div>
+
+                    <div class="roi-result-card annual">
+                        <div class="roi-result-icon"><i class="fas fa-trophy"></i></div>
+                        <div class="roi-result-info">
+                            <div class="roi-result-label">Projected Annual Impact</div>
+                            <div class="roi-result-value" id="roi-annual">€120,000</div>
+                        </div>
+                    </div>
+
+                    <a href="contact.html" class="btn btn-primary roi-cta-btn">Book Free Consultation <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section section">
+        <div class="container">
+            <div class="cta-container reveal">
+                <h2>Ready to <span class="gradient-text">Transform</span> Your Business?</h2>
+                <p>Stop wasting time on repetitive tasks. Let us show you which processes AI can automate — using solutions we've already proven internally.</p>
+                <div class="cta-buttons">
+                    <a href="contact.html" class="btn btn-secondary-light">Book Free Consultation</a>
+                    <a href="packages.html" class="btn btn-primary">View Packages</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-column">
+                    <h5>Legal</h5>
+                    <a href="faq.html">FAQs</a>
+                    <a href="privacy.html">Privacy Policy</a>
+                    <a href="terms.html">Terms & Conditions</a>
+                </div>
+                <div class="footer-column">
+                    <h5>Contact Details</h5>
+                    <div class="footer-contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>R. da Zona Industrial de Alto Pega 105 Loja F,<br>4480-761 Vila do Conde, Portugal</span>
+                    </div>
+                    <div class="footer-contact-item">
+                        <i class="fas fa-phone"></i>
+                        <a href="tel:+61481370724">+61 481 370 724</a>
+                    </div>
+                    <div class="footer-contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <a href="mailto:absolutai.ai@gmail.com">absolutai.ai@gmail.com</a>
+                    </div>
+                    <div class="footer-hours">
+                        <strong>Contact Hours:</strong>
+                        <p>Our AI agent operates 24/7</p>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h5>Follow Us</h5>
+                    <div class="footer-socials">
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 AbsolutAI. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
